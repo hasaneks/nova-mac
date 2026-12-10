@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "command": "python3 -I \"/ABSOLUTE/PATH/nova_agent_hook.py\" cursor --project-label",
+        "timeout": 2
+      }
+    ],
+    "sessionEnd": [
+      {
+        "command": "python3 -I \"/ABSOLUTE/PATH/nova_agent_hook.py\" cursor --project-label",
+        "timeout": 2
+      }
+    ],
+    "postToolUse": [
+      {
+        "command": "python3 -I \"/ABSOLUTE/PATH/nova_agent_hook.py\" cursor --project-label",
+        "timeout": 2
+      }
+    ],
+    "postToolUseFailure": [
+      {
+        "command": "python3 -I \"/ABSOLUTE/PATH/nova_agent_hook.py\" cursor --project-label",
+        "timeout": 2
+      }
+    ],
+    "afterShellExecution": [
+      {
+        "command": "python3 -I \"/ABSOLUTE/PATH/nova_agent_hook.py\" cursor --project-label",
+        "timeout": 2
+      }
+    ],
+    "afterFileEdit": [
+      {
+        "command": "python3 -I \"/ABSOLUTE/PATH/nova_agent_hook.py\" cursor --project-label",
+        "timeout": 2
+      }
+    ],
+    "stop": [
+      {
+        "command": "python3 -I \"/ABSOLUTE/PATH/nova_agent_hook.py\" cursor --project-label",
+        "timeout": 2
+      }
+    ],
+    "afterAgentResponse": [
+      {
+        "command": "python3 -I \"/ABSOLUTE/PATH/nova_agent_hook.py\" cursor --project-label",
+        "timeout": 2
+      }
+    ]
+  }
+}

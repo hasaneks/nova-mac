@@ -1,0 +1,6 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "python3 -I \"/ABSOLUTE/PATH/nova_agent_hook.py\" claude --statusline"
+  }
+}

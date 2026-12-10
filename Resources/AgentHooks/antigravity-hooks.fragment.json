@@ -1,0 +1,42 @@
+{
+  "nova-agent-observer": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 -I \"/ABSOLUTE/PATH/nova_agent_hook.py\" antigravity --event SessionStart --project-label",
+        "timeout": 2
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"/ABSOLUTE/PATH/nova_agent_hook.py\" antigravity --event PreToolUse --project-label",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"/ABSOLUTE/PATH/nova_agent_hook.py\" antigravity --event PostToolUse --project-label",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 -I \"/ABSOLUTE/PATH/nova_agent_hook.py\" antigravity --event Stop --project-label",
+        "timeout": 2
+      }
+    ]
+  }
+}

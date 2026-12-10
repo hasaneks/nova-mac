@@ -1,0 +1,98 @@
+name: Bug report
+description: Something in Nova does not work as expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Security problems: please use [private vulnerability reporting](https://github.com/hasaneks/nova-mac/security/advisories/new) instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Notch panel
+        - Music
+        - AI agents
+        - Prayer times
+        - Routines
+        - To-dos / Calendar
+        - Clipboard / Shelf
+        - Audio & devices
+        - Health checks
+        - Smart home
+        - Metrics
+        - System
+        - Desktop widgets
+        - Native widgets (WidgetKit)
+        - Modes / scenes / automation
+        - Standby / screen saver
+        - Storage cleanup / App uninstaller
+        - Launcher
+        - Nova lock / face unlock
+        - Keyboard sounds
+        - Settings / onboarding
+        - Localization
+        - Build / development
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Click …
+        3. See …
+    validations:
+      required: true
+  - type: input
+    id: nova-version
+    attributes:
+      label: Nova version
+      description: Finder › Applications › Nova › Get Info, or the commit you built from.
+      placeholder: 1.0.1
+    validations:
+      required: true
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS version
+      placeholder: macOS 26.1
+    validations:
+      required: true
+  - type: input
+    id: mac-model
+    attributes:
+      label: Mac model and displays
+      description: Notch or no notch, external displays, arrangement.
+      placeholder: MacBook Pro 14" M3 + one external display
+  - type: dropdown
+    id: appearance
+    attributes:
+      label: Appearance
+      multiple: true
+      options:
+        - Light
+        - Dark
+        - Matte
+  - type: dropdown
+    id: language
+    attributes:
+      label: App language
+      options:
+        - English
+        - Türkçe
+  - type: textarea
+    id: logs
+    attributes:
+      label: Screenshots or logs
+      description: Remove tokens, addresses and other private data before pasting.

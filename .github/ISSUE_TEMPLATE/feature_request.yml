@@ -1,0 +1,45 @@
+name: Feature request
+description: Suggest an idea or improvement for Nova.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For open-ended ideas, a [discussion](https://github.com/hasaneks/nova-mac/discussions) may be a better start.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should Nova do? Sketches and mockups are welcome.
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where
+      multiple: true
+      options:
+        - Notch panel
+        - Desktop widgets
+        - Native widgets (WidgetKit)
+        - Standby / screen saver
+        - Settings
+        - Tools (cleanup, uninstaller, launcher, lock, keyboard sounds)
+        - Other
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to work on this.

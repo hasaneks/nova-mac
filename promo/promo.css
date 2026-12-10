@@ -1,0 +1,104 @@
+:root {
+  --bg: #07090f;
+  --ink: #f5f6fa;
+  --muted: rgba(245, 246, 250, 0.62);
+  --accent: #ff9f3d;
+  --violet: #8b5cf6;
+  --teal: #2dd4bf;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--ink); overflow: hidden; }
+body { font-family: -apple-system, "SF Pro Display", "Helvetica Neue", sans-serif; -webkit-font-smoothing: antialiased; }
+
+/* Fixed 1920×1080 stage, scaled to the window when viewed in a browser. */
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: var(--bg); }
+
+.aurora i { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.55; }
+.aurora .a1 { width: 900px; height: 900px; background: var(--violet); left: -200px; top: -300px; }
+.aurora .a2 { width: 800px; height: 800px; background: var(--accent); right: -250px; bottom: -350px; opacity: 0.35; }
+.aurora .a3 { width: 600px; height: 600px; background: var(--teal); left: 700px; top: 600px; opacity: 0.22; }
+
+.scene { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
+#intro, #outro, #privacy { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+h1 { font-size: 132px; font-weight: 800; letter-spacing: -4px; }
+h2 { font-size: 60px; font-weight: 750; letter-spacing: -1.5px; line-height: 1.05; }
+.tagline { font-size: 38px; color: var(--muted); font-weight: 500; margin-top: 18px; text-align: center; max-width: 1300px; }
+.logo { width: 220px; height: 220px; filter: drop-shadow(0 30px 60px rgba(139, 92, 246, 0.45)); margin-bottom: 26px; }
+.url { margin-top: 44px; font-size: 30px; font-weight: 600; color: var(--accent); letter-spacing: 0.3px; }
+
+/* The notch drawn on its own for the intro, then handed over to the desktop render at the same spot. */
+#pill { position: absolute; left: 659px; top: 0; width: 601px; height: 68px; background: #000; border-radius: 0 0 26px 26px; opacity: 0; box-shadow: 0 0 80px rgba(139, 92, 246, 0.0); }
+
+/* Desktop: notch renders are 1800×940, drawn 1920 wide from the top; the backdrop continues below them. */
+.desk-bg { position: absolute; inset: 0; background: linear-gradient(#a7a49f, #c6b6a4 60%, #c9b8a5); }
+#desk .cam { position: absolute; inset: 0; transform-origin: 960px 0; }
+#desk img { position: absolute; left: 0; top: 0; width: 1920px; height: 1003px; }
+#panels img { will-change: transform, opacity, clip-path; }
+#alert { position: absolute; left: 1214px; top: 22px; width: 22px; height: 22px; border-radius: 50%; background: #ffb020; box-shadow: 0 0 24px 6px rgba(255, 176, 32, 0.7); opacity: 0; }
+#files .file { position: absolute; width: 200px; text-align: center; }
+#files .file i { display: block; margin: 0 auto; width: 128px; height: 160px; border-radius: 10px; background: linear-gradient(#ffffff, #eef0f4); box-shadow: 0 10px 30px rgba(0,0,0,0.25); position: relative; }
+#files .file i::before { content: ""; position: absolute; left: 20px; right: 20px; top: 30px; height: 84px; background: repeating-linear-gradient(#c7ccd6 0 4px, transparent 4px 12px); }
+#files .file[data-kind="png"] i { background: linear-gradient(160deg, #6a8fbf, #c6b6a4); }
+#files .file[data-kind="png"] i::before { display: none; }
+#files .file span { display: inline-block; margin-top: 12px; padding: 4px 12px; border-radius: 8px; font-size: 22px; font-weight: 600; color: #fff; background: rgba(0,0,0,0.35); }
+#glow { position: absolute; left: 0; top: 0; width: 1920px; height: 700px; background: radial-gradient(600px 300px at 384px 170px, rgba(255, 190, 110, 0.55), transparent 70%); opacity: 0; mix-blend-mode: screen; }
+#providers { position: absolute; left: 0; right: 0; top: 760px; display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; padding: 0 160px; }
+#providers span { padding: 14px 26px; border-radius: 999px; font-size: 26px; font-weight: 700; color: #fff; background: rgba(15, 18, 28, 0.72); box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+
+#widgets img, #standby img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.segmented { position: absolute; top: 40px; right: 60px; display: flex; padding: 6px; border-radius: 999px; background: rgba(20, 22, 30, 0.7); backdrop-filter: blur(20px); box-shadow: 0 10px 40px rgba(0,0,0,0.35); }
+.segmented span { position: relative; z-index: 1; width: 140px; text-align: center; padding: 12px 0; font-size: 24px; font-weight: 700; color: #fff; }
+.segmented b { position: absolute; top: 6px; left: 6px; width: 140px; bottom: 6px; border-radius: 999px; background: var(--accent); }
+#standby .dim { position: absolute; inset: 0; background: #000; }
+.zzz { position: absolute; left: 50%; top: 42%; transform: translateX(-50%); font-size: 90px; font-weight: 800; color: rgba(255,255,255,0.85); }
+.zzz span { display: inline-block; }
+
+/* Settings window with the uninstaller. */
+#uninstall .window { position: absolute; left: 210px; top: 26px; width: 1500px; height: 1028px; border-radius: 22px; overflow: hidden; box-shadow: 0 40px 120px rgba(0,0,0,0.6); }
+#uninstall .window img { position: absolute; left: 0; top: 0; width: 1500px; height: 1028px; }
+#holes div, #strips div { position: absolute; }
+#strips div { border-radius: 10px; box-shadow: 0 16px 40px rgba(0,0,0,0.0); }
+#trash { position: absolute; left: 1760px; top: 900px; width: 110px; height: 130px; }
+#trash .can { position: absolute; left: 14px; right: 14px; top: 30px; bottom: 0; border-radius: 6px 6px 16px 16px; background: linear-gradient(90deg, #cfd3da, #f2f4f7 40%, #c2c7cf); box-shadow: 0 16px 40px rgba(0,0,0,0.5); }
+#trash .can::before { content: ""; position: absolute; inset: 14px 18px; background: repeating-linear-gradient(90deg, rgba(0,0,0,0.12) 0 4px, transparent 4px 18px); }
+#trash .lid { position: absolute; left: 6px; right: 6px; top: 16px; height: 14px; border-radius: 8px; background: #e8ebef; transform-origin: 85% 100%; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+#toast { position: absolute; left: 50%; top: 940px; transform: translateX(-50%); padding: 18px 34px; border-radius: 999px; font-size: 30px; font-weight: 700; background: rgba(20, 22, 30, 0.85); box-shadow: 0 20px 50px rgba(0,0,0,0.45); white-space: nowrap; }
+
+#privacy ul { list-style: none; margin-top: 60px; display: flex; flex-direction: column; gap: 30px; }
+#privacy li { display: flex; align-items: center; gap: 28px; font-size: 44px; font-weight: 600; }
+#privacy li b { width: 84px; height: 84px; border-radius: 24px; display: grid; place-items: center; font-size: 44px; background: rgba(255,255,255,0.1); color: var(--accent); }
+
+/* One caption at a time, as a frosted pill over whatever is on screen. */
+#caption { position: absolute; left: 50%; bottom: 54px; transform: translateX(-50%); padding: 22px 44px 24px; border-radius: 32px; text-align: center; background: rgba(12, 14, 22, 0.72); backdrop-filter: blur(24px); box-shadow: 0 20px 60px rgba(0,0,0,0.35); opacity: 0; white-space: nowrap; }
+#caption h2 { font-size: 46px; letter-spacing: -1px; }
+#caption p { font-size: 26px; color: var(--muted); margin-top: 8px; font-weight: 500; }
+#caption p:empty { display: none; }
+
+#cursor { position: absolute; left: 0; top: 0; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.45)); opacity: 0; transform-origin: 8px 4px; }
+#ripple { position: absolute; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; border: 4px solid rgba(255, 255, 255, 0.9); opacity: 0; }
+#start { position: absolute; inset: 0; display: grid; place-items: center; font-size: 140px; color: #fff; background: rgba(0,0,0,0.55); cursor: pointer; }
+
+/* Film finish: a light flash for the last cut, a soft vignette and fine grain over everything. */
+#flash { position: absolute; inset: 0; background: radial-gradient(900px 600px at 50% 45%, rgba(255, 236, 214, 0.95), rgba(255, 180, 120, 0.25) 60%, transparent 80%); opacity: 0; mix-blend-mode: screen; pointer-events: none; }
+#vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 60%, rgba(0, 0, 0, 0.32) 100%); pointer-events: none; }
+#grain { position: absolute; inset: -64px; opacity: 0.035; mix-blend-mode: overlay; pointer-events: none; }
+#caption h2 span, #caption p span { display: inline-block; white-space: pre; }
+
+/* Colour: gradient titles, a spinning ring behind the logo, per-module light behind the notch panel. */
+.grad { background: linear-gradient(100deg, #fff 10%, #ffd27a 40%, #ff8fb1 65%, #a78bfa 90%); -webkit-background-clip: text; background-clip: text; color: transparent; background-size: 200% 100%; }
+#intro .ring { position: absolute; left: 50%; top: 50%; width: 420px; height: 420px; margin: -330px 0 0 -210px; border-radius: 50%;
+  background: conic-gradient(from 0deg, #8b5cf6, #ec4899, #f59e0b, #22d3ee, #8b5cf6); filter: blur(40px); opacity: 0.0; }
+#wash { position: absolute; left: 0; top: 0; width: 1920px; height: 1003px; pointer-events: none; }
+#chapter { position: absolute; left: 0; right: 0; top: 300px; height: 360px; text-align: center; opacity: 0; pointer-events: none; }
+#chapter .scrim { position: absolute; left: 50%; top: 40px; width: 1000px; height: 300px; margin-left: -500px; border-radius: 48px; border: 2px solid transparent;
+  background: linear-gradient(rgba(10, 12, 20, 0.62), rgba(10, 12, 20, 0.62)) padding-box, linear-gradient(120deg, var(--c1), var(--c2)) border-box;
+  backdrop-filter: blur(28px); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35), 0 0 120px color-mix(in srgb, var(--c1) 35%, transparent); }
+#chapter small { position: relative; display: block; font-size: 30px; font-weight: 800; letter-spacing: 8px; color: var(--c1, #fff); margin-top: 60px; }
+#chapter h3 { position: relative; font-size: 150px; font-weight: 850; letter-spacing: -5px; line-height: 1.05; margin-top: 6px; }
+#chapter h3 span { display: inline-block; white-space: pre; background: linear-gradient(100deg, var(--c1), var(--c2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#chapter .sweep { position: absolute; left: 50%; top: 290px; height: 6px; width: 520px; margin-left: -260px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--c1), var(--c2), transparent); }
+#sparks i { position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; opacity: 0; }
+#outro .chips { display: flex; gap: 14px; margin-top: 34px; flex-wrap: wrap; justify-content: center; max-width: 1500px; }
+#outro .chips span { padding: 12px 22px; border-radius: 999px; font-size: 26px; font-weight: 700; color: #fff; }
+#caption { border: 2px solid transparent; background: linear-gradient(rgba(12, 14, 22, 0.78), rgba(12, 14, 22, 0.78)) padding-box, linear-gradient(100deg, var(--c1, #8b5cf6), var(--c2, #ec4899)) border-box; }

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Promo</title>
+<link rel="stylesheet" href="promo.css">
+</head>
+<body>
+<!-- A 1920×1080 stage. promo.js draws every frame from a time value (window.seek), so recording is deterministic;
+     opened in a browser it plays itself with its soundtrack (click to start). ?lang=en|tr picks captions and shots. -->
+<!-- Horizontal motion blur for whip pans; promo.js sets stdDeviation per frame. -->
+<svg width="0" height="0" style="position:absolute">
+  <filter id="mb-out" x="-10%" width="120%"><feGaussianBlur stdDeviation="0 0"/></filter>
+  <filter id="mb-in" x="-10%" width="120%"><feGaussianBlur stdDeviation="0 0"/></filter>
+</svg>
+<div id="stage">
+  <div class="aurora"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+
+  <section id="intro" class="scene">
+    <div class="ring"></div>
+    <img class="logo" src="../Resources/Assets.xcassets/AppIcon.appiconset/icon_512x512.png" alt="">
+    <h1 class="grad">Nova</h1>
+    <p class="tagline" data-t="tagline"></p>
+  </section>
+  <div id="pill"></div>
+
+  <!-- The Mac desktop: the real notch renders, grown out of the notch and switched by the cursor. -->
+  <section id="desk" class="scene">
+   <div class="cam">
+    <div class="desk-bg"></div>
+    <img class="base" data-src="notch-compact" alt="">
+    <div id="wash"></div>
+    <div id="panels"></div>
+    <div id="alert"></div>
+    <div id="files">
+      <div class="file" data-kind="md"><i></i><span>README.md</span></div>
+      <div class="file" data-kind="png"><i></i><span>notch-ai.png</span></div>
+      <div class="file" data-kind="md"><i></i><span>PRODUCT_PLAN.md</span></div>
+    </div>
+    <div id="glow"></div>
+    <div id="providers"></div>
+   </div>
+  </section>
+
+  <section id="widgets" class="scene">
+    <img data-src="widgets-light" alt="">
+    <img data-src="widgets-dark" alt="">
+    <img data-src="widgets-matte" alt="">
+    <div class="segmented"><span data-t="light"></span><span data-t="dark"></span><span data-t="matte"></span><b></b></div>
+  </section>
+
+  <section id="standby" class="scene">
+    <img data-src="standby" alt="">
+    <img data-src="standby-weather" alt="">
+    <img data-src="standby-night" alt="">
+    <div class="dim"></div>
+    <div class="zzz">z<span>z</span><span>z</span></div>
+  </section>
+
+  <section id="uninstall" class="scene">
+    <div class="window">
+      <img data-src="settings-apps-list" alt="">
+      <img data-src="settings-apps" alt="">
+      <div id="holes"></div>
+      <div id="strips"></div>
+    </div>
+    <div id="trash"><i class="lid"></i><i class="can"></i></div>
+    <div id="toast"></div>
+  </section>
+
+  <section id="privacy" class="scene">
+    <h2 data-t="privacyTitle"></h2>
+    <ul>
+      <li><b>⌂</b><span data-t="p1"></span></li>
+      <li><b>⚿</b><span data-t="p2"></span></li>
+      <li><b>✓</b><span data-t="p3"></span></li>
+    </ul>
+  </section>
+
+  <section id="outro" class="scene">
+    <img class="logo" src="../Resources/Assets.xcassets/AppIcon.appiconset/icon_512x512.png" alt="">
+    <h1 class="grad" data-t="outroTitle"></h1>
+    <p class="tagline" data-t="outroSub"></p>
+    <div class="chips"></div>
+    <p class="url">github.com/hasaneks/nova-mac</p>
+  </section>
+
+  <div id="chapter"><div class="scrim"></div><small></small><h3></h3><i class="sweep"></i></div>
+  <div id="sparks"></div>
+  <div id="flash"></div>
+  <div id="vignette"></div>
+  <div id="grain"></div>
+  <div id="caption"><h2></h2><p></p></div>
+  <div id="ripple"></div>
+  <svg id="cursor" width="40" height="40" viewBox="0 0 40 40"><path d="M8 4 L8 30 L14.5 24 L19 34 L23.5 32 L19 22.5 L28 22.5 Z" fill="#111" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>
+  <div id="start">▶</div>
+</div>
+<script src="geometry.js"></script>
+<script src="audio.js"></script>
+<script src="promo.js"></script>
+</body>
+</html>

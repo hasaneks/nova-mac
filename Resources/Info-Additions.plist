@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>NSAudioCaptureUsageDescription</key>
+    <string>Nova adjusts the volume of the apps you choose.</string>
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>Nova lists your paired Bluetooth devices so you can connect them and see when they connect.</string>
+    <key>NSCameraUsageDescription</key>
+    <string>Nova looks for your face for a moment when you unlock it with face unlock. Images never leave this Mac and are not stored.</string>
+    <key>NSCalendarsFullAccessUsageDescription</key>
+    <string>Nova shows today's remaining events and your next meeting in the notch.</string>
+    <key>NSDesktopFolderUsageDescription</key>
+    <string>Nova saves converted shelf files next to the originals and finds large files when you scan storage.</string>
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>Nova saves converted shelf files next to the originals and finds large files when you scan storage.</string>
+    <key>NSDownloadsFolderUsageDescription</key>
+    <string>Nova saves converted shelf files next to the originals or in Downloads, and lists old downloads when you scan storage.</string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>Nova finds and controls home devices on your local network.</string>
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_home-assistant._tcp</string>
+        <string>_hue._tcp</string>
+        <string>_shelly._tcp</string>
+        <string>_http._tcp</string>
+        <string>_elg._tcp</string>
+        <string>_wled._tcp</string>
+        <string>_nanoleafapi._tcp</string>
+        <string>_esphomelib._tcp</string>
+        <string>_hap._tcp</string>
+        <string>_matter._tcp</string>
+        <string>_matterc._udp</string>
+        <string>_googlecast._tcp</string>
+        <string>_airplay._tcp</string>
+        <string>_sonos._tcp</string>
+    </array>
+    <key>NovaAppGroup</key>
+    <string>$(NOVA_APP_GROUP)</string>
+    <key>NovaFaceModelURL</key>
+    <string></string>
+    <key>NovaFaceModelSHA256</key>
+    <string></string>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+    </dict>
+</dict>
+</plist>

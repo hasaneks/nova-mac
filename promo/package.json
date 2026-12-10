@@ -1,0 +1,14 @@
+{
+  "name": "nova-promo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs en && node render.mjs tr"
+  },
+  "devDependencies": {
+    "playwright-core": "1.48.2"
+  },
+  "dependencies": {
+    "@fontsource/inter-tight": "^5.1.0"
+  }
+}

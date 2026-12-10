@@ -1,0 +1,39 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #000; overflow: hidden; }
+body { font-family: "Inter Tight", -apple-system, sans-serif; -webkit-font-smoothing: antialiased; color: #fff; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #05060a; transform-origin: 0 0; }
+.layer { position: absolute; inset: 0; overflow: hidden; }
+.layer > img { will-change: transform, opacity, filter; }
+.fx-canvas { position: absolute; inset: 0; pointer-events: none; }
+
+.backdrop { position: absolute; inset: 0; overflow: hidden; }
+.backdrop i { position: absolute; left: 0; top: 0; border-radius: 50%; filter: blur(140px); }
+
+/* Titles: one word, centred, heavy. */
+.title { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; font-weight: 900; letter-spacing: 0.035em; line-height: 1; text-align: center; }
+.title span { display: inline-block; white-space: pre; }
+.title span[data-ch=" "] { width: 0.42em; }
+.title-water span { color: transparent; -webkit-text-stroke: 3px rgba(255, 255, 255, 0.92);
+  background: linear-gradient(180deg, transparent calc(var(--level, 100%) + var(--wave, 0%) - 1%), #bae6fd calc(var(--level, 100%) + var(--wave, 0%)), #0284c7 100%);
+  -webkit-background-clip: text; background-clip: text; }
+.title-decode span { font-variant-numeric: tabular-nums; }
+
+/* Light */
+.light-wash { position: absolute; inset: 0; mix-blend-mode: overlay; pointer-events: none; }
+.light-cone { position: absolute; width: 2600px; height: 1700px; margin-left: -1300px; filter: blur(36px); mix-blend-mode: screen; opacity: 0.9; pointer-events: none; }
+.light-bloom { position: absolute; width: 520px; height: 520px; margin: -260px 0 0 -260px; filter: blur(20px); mix-blend-mode: screen; pointer-events: none; }
+
+/* Notch drawn on its own (dark scenes), with a halo. */
+.notch { position: absolute; left: 660px; top: 0; width: 600px; height: 68px; background: #000; border-radius: 0 0 34px 34px; }
+.iris-rim { position: absolute; pointer-events: none; z-index: 5; border-bottom: 2px solid rgba(255, 255, 255, 0.5); }
+
+.cursor { position: absolute; left: 0; top: 0; z-index: 20; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.5)); transform-origin: 9px 5px; }
+.click-ring { position: absolute; left: 0; top: 0; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%; border: 4px solid #fff; z-index: 19; }
+
+.card { position: absolute; border-radius: 30px; overflow: hidden; }
+.card img { width: 100%; height: 100%; display: block; }
+.glass { position: absolute; border-radius: 999px; background: rgba(20, 22, 32, 0.7); backdrop-filter: blur(20px); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35); }
+
+.vignette { position: absolute; inset: 0; z-index: 30; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.45) 100%); }
+.grain { position: absolute; inset: 0; z-index: 31; pointer-events: none; opacity: 0.035; mix-blend-mode: overlay; }
+.start { position: absolute; inset: 0; z-index: 50; display: grid; place-items: center; font-size: 140px; background: rgba(0, 0, 0, 0.55); cursor: pointer; }

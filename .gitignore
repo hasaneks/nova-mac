@@ -1,0 +1,9 @@
+.build/
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+build-debug.log
+__pycache__/
+*.pyc
